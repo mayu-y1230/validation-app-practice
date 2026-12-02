@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,3 +19,7 @@ Route::get('/', function () {
 });
 Route::get('/posts', [PostController::class,'index']);
 Route::get('/posts/{id}', [PostController::class,'show']);
+
+Route::get('/register', [UserController::class,'create'])->name('register.create');
+Route::post('/register', [UserController::class,'store'])->name('register.store');
+
